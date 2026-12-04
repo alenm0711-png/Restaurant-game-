@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="description" content="Кафе на углу — уютная браузерная 3D-игра: принимай заказы, готовь по рецептам и улучшай своё кафе.">
+<title>Кафе на углу</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="hud">
+  <div class="pill">☀️ День <b id="day">1</b></div>
+  <div class="pill">🪙 <b id="coins">0</b></div>
+  <div class="pill">⭐ <b id="rep">3.0</b></div>
+  <div class="pill">👥 <b id="guests">0/3</b></div>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="btnSound" title="Звук вкл/выкл" aria-label="Звук">🔊</button>
+  <button class="icon-btn" id="btnPause" title="Пауза" aria-label="Пауза">⏸</button>
+</div>
+
+<div id="bubbles"></div>
+<div id="labels"></div>
+<div id="floats"></div>
+<div id="arrow" class="hidden">👇</div>
+<div id="ghost" class="hidden"></div>
+
+<div id="coach" class="hidden">
+  <div class="coach-head">🎓 Обучение</div>
+  <div id="coachText"></div>
+  <div class="coach-btns">
+    <button id="coachOk" class="small-btn hidden">Понятно!</button>
+    <button id="coachSkip" class="link-btn">Пропустить обучение</button>
+  </div>
+</div>
+
+<aside id="recipe" class="hidden">
+  <div id="recipeBody"></div>
+  <button id="btnHint" class="big-btn">💡 Подсказка</button>
+</aside>
+
+<div id="tray" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+
+<!-- старт -->
+<div id="start" class="overlay">
+  <div class="card">
+    <div class="logo">☕</div>
+    <h1>Кафе на углу</h1>
+    <p>Принимай заказы, готовь по рецептам и радуй гостей</p>
+    <button id="btnStart" class="big-btn">Начать</button>
+    <button id="btnReset" class="link-btn hidden">Начать заново (сбросить прогресс)</button>
+  </div>
+</div>
+
+<!-- пауза -->
+<div id="pause" class="overlay hidden">
+  <div class="card">
+    <h2>⏸ Пауза</h2>
+    <label class="row">🔊 Громкость <input type="range" id="vol" min="0" max="1" step="0.05" value="0.7"></label>
+    <label class="row">🎵 Музыка <input type="checkbox" id="musicOn" checked></label>
+    <label class="row">🔔 Звуки <input type="checkbox" id="soundOn" checked></label>
+    <button id="btnResume" class="big-btn">Продолжить</button>
+    <button id="btnRestartDay" class="link-btn">Начать день заново</button>
+  </div>
+</div>
+
+<!-- итоги дня -->
+<div id="results" class="overlay hidden">
+  <div class="card">
+    <h2 id="resTitle">Итоги дня</h2>
+    <div id="resStats" class="stats"></div>
+    <button id="btnShop" class="big-btn alt">🛍 Улучшения</button>
+    <button id="btnNextDay" class="big-btn">Следующий день ▶</button>
+  </div>
+</div>
+
+<!-- магазин -->
+<div id="shop" class="overlay hidden">
+  <div class="card wide">
+    <h2>🛍 Улучшения кафе</h2>
+    <div class="shop-coins">У тебя: 🪙 <b id="shopCoins">0</b></div>
+    <div id="shopList" class="shop-list"></div>
+    <button id="btnShopBack" class="big-btn">Готово</button>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
